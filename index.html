@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivus Animation Example</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        svg {
+            width: 300px;
+            height: 300px;
+            stroke: #3498db; /* A nice blue color for the stroke */
+            stroke-width: 5;
+            fill: none; /* Crucial for Vivus to work correctly */
+        }
+    </style>
+</head>
+<body>
+
+    <svg id="my-vivus-svg">
+        <path d="M 150, 150 m -75, 0 a 75,75 0 1,0 150,0 a 75,75 0 1,0 -150,0" />
+    </svg>
+
+    <script src="https://cdn.jsdelivr.net/npm/vivus@latest/dist/vivus.min.js"></script>
+
+    <script>
+        // Create a new Vivus instance
+        var myVivus = new Vivus('my-vivus-svg', {
+            duration: 150,       // Animation duration in frames
+            type: 'oneByOne',    // Animation type
+            start: 'autostart'   // Starts the animation automatically
+        });
+    </script>
+
+</body>
+</html>
